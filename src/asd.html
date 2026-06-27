@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --wp--preset--aspect-ratio--square: 1;
+            --wp--preset--aspect-ratio--4-3: 4/3;
+            --wp--preset--aspect-ratio--3-4: 3/4;
+            --wp--preset--aspect-ratio--3-2: 3/2;
+            --wp--preset--aspect-ratio--2-3: 2/3;
+            --wp--preset--aspect-ratio--16-9: 16/9;
+            --wp--preset--aspect-ratio--9-16: 9/16;
+            --wp--preset--color--black: #000000;
+            --wp--preset--color--cyan-bluish-gray: #abb8c3;
+            --wp--preset--color--white: #ffffff;
+            --wp--preset--color--pale-pink: #f78da7;
+            --wp--preset--color--vivid-red: #cf2e2e;
+            --wp--preset--color--luminous-vivid-orange: #ff6900;
+            --wp--preset--color--luminous-vivid-amber: #fcb900;
+            --wp--preset--color--light-green-cyan: #7bdcb5;
+            --wp--preset--color--vivid-green-cyan: #00d084;
+            --wp--preset--color--pale-cyan-blue: #8ed1fc;
+            --wp--preset--color--vivid-cyan-blue: #0693e3;
+            --wp--preset--color--vivid-purple: #9b51e0;
+            --wp--preset--color--base: #FFFFFF;
+            --wp--preset--color--contrast: #111111;
+            --wp--preset--color--accent-1: #FFEE58;
+            --wp--preset--color--accent-2: #F6CFF4;
+            --wp--preset--color--accent-3: #503AA8;
+            --wp--preset--color--accent-4: #686868;
+            --wp--preset--color--accent-5: #FBFAF3;
+            --wp--preset--color--accent-6: color-mix(in srgb, currentColor 20%, transparent);
+            --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg, rgb(6, 147, 227) 0%, rgb(155, 81, 224) 100%);
+            --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg, rgb(122, 220, 180) 0%, rgb(0, 208, 130) 100%);
+            --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg, rgb(252, 185, 0) 0%, rgb(255, 105, 0) 100%);
+            --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg, rgb(255, 105, 0) 0%, rgb(207, 46, 46) 100%);
+            --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg, rgb(238, 238, 238) 0%, rgb(169, 184, 195) 100%);
+            --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg, rgb(74, 234, 220) 0%, rgb(151, 120, 209) 20%, rgb(207, 42, 186) 40%, rgb(238, 44, 130) 60%, rgb(251, 105, 98) 80%, rgb(254, 248, 76) 100%);
+            --wp--preset--gradient--blush-light-purple: linear-gradient(135deg, rgb(255, 206, 236) 0%, rgb(152, 150, 240) 100%);
+            --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg, rgb(254, 205, 165) 0%, rgb(254, 45, 45) 50%, rgb(107, 0, 62) 100%);
+            --wp--preset--gradient--luminous-dusk: linear-gradient(135deg, rgb(255, 203, 112) 0%, rgb(199, 81, 192) 50%, rgb(65, 88, 208) 100%);
+            --wp--preset--gradient--pale-ocean: linear-gradient(135deg, rgb(255, 245, 203) 0%, rgb(182, 227, 212) 50%, rgb(51, 167, 181) 100%);
+            --wp--preset--gradient--electric-grass: linear-gradient(135deg, rgb(202, 248, 128) 0%, rgb(113, 206, 126) 100%);
+            --wp--preset--gradient--midnight: linear-gradient(135deg, rgb(2, 3, 129) 0%, rgb(40, 116, 252) 100%);
+            --wp--preset--font-size--small: 0.875rem;
+            --wp--preset--font-size--medium: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.196), 1.125rem);
+            --wp--preset--font-size--large: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.392), 1.375rem);
+            --wp--preset--font-size--x-large: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.392), 2rem);
+            --wp--preset--font-size--xx-large: clamp(2.15rem, 2.15rem + ((1vw - 0.2rem) * 1.333), 3rem);
+            --wp--preset--font-family--manrope: Manrope, sans-serif;
+            --wp--preset--font-family--fira-code: "Fira Code", monospace;
+            --wp--preset--font-family--outfit: Outfit, sans-serif;
+            --wp--preset--spacing--20: 10px;
+            --wp--preset--spacing--30: 20px;
+            --wp--preset--spacing--40: 30px;
+            --wp--preset--spacing--50: clamp(30px, 5vw, 50px);
+            --wp--preset--spacing--60: clamp(30px, 7vw, 70px);
+            --wp--preset--spacing--70: clamp(50px, 7vw, 90px);
+            --wp--preset--spacing--80: clamp(70px, 10vw, 140px);
+            --wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);
+            --wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);
+            --wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);
+            --wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);
+            --wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);
+        }
+
+        :root {
+            --wp--style--global--content-size: 645px;
+            --wp--style--global--wide-size: 1340px;
+        }
+
+        :where(body) {
+            margin: 0;
+        }
+
+        .wp-site-blocks {
+            padding-top: var(--wp--style--root--padding-top);
+            padding-bottom: var(--wp--style--root--padding-bottom);
+        }
+
+        .has-global-padding {
+            padding-right: var(--wp--style--root--padding-right);
+            padding-left: var(--wp--style--root--padding-left);
+        }
+
+        .has-global-padding>.alignfull {
+            margin-right: calc(var(--wp--style--root--padding-right) * -1);
+            margin-left: calc(var(--wp--style--root--padding-left) * -1);
+        }
+
+        .has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) {
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        .has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull))>.alignfull {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .wp-site-blocks>.alignleft {
+            float: left;
+            margin-right: 2em;
+        }
+
+        .wp-site-blocks>.alignright {
+            float: right;
+            margin-left: 2em;
+        }
+
+        .wp-site-blocks>.aligncenter {
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        :where(.wp-site-blocks)>* {
+            margin-block-start: 1.2rem;
+            margin-block-end: 0;
+        }
+
+        :where(.wp-site-blocks)> :first-child {
+            margin-block-start: 0;
+        }
+
+        :where(.wp-site-blocks)> :last-child {
+            margin-block-end: 0;
+        }
+
+        :root {
+            --wp--style--block-gap: 1.2rem;
+        }
+
+        :root :where(.is-layout-flow)> :first-child {
+            margin-block-start: 0;
+        }
+
+        :root :where(.is-layout-flow)> :last-child {
+            margin-block-end: 0;
+        }
+
+        :root :where(.is-layout-flow)>* {
+            margin-block-start: 1.2rem;
+            margin-block-end: 0;
+        }
+
+        :root :where(.is-layout-constrained)> :first-child {
+            margin-block-start: 0;
+        }
+
+        :root :where(.is-layout-constrained)> :last-child {
+            margin-block-end: 0;
+        }
+
+        :root :where(.is-layout-constrained)>* {
+            margin-block-start: 1.2rem;
+            margin-block-end: 0;
+        }
+
+        :root :where(.is-layout-flex) {
+            gap: 1.2rem;
+        }
+
+        :root :where(.is-layout-grid) {
+            gap: 1.2rem;
+        }
+
+        .is-layout-flow>.alignleft {
+            float: left;
+            margin-inline-start: 0;
+            margin-inline-end: 2em;
+        }
+
+        .is-layout-flow>.alignright {
+            float: right;
+            margin-inline-start: 2em;
+            margin-inline-end: 0;
+        }
+
+        .is-layout-flow>.aligncenter {
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .is-layout-constrained>.alignleft {
+            float: left;
+            margin-inline-start: 0;
+            margin-inline-end: 2em;
+        }
+
+        .is-layout-constrained>.alignright {
+            float: right;
+            margin-inline-start: 2em;
+            margin-inline-end: 0;
+        }
+
+        .is-layout-constrained>.aligncenter {
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .is-layout-constrained> :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+            max-width: var(--wp--style--global--content-size);
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .is-layout-constrained>.alignwide {
+            max-width: var(--wp--style--global--wide-size);
+        }
+
+        body .is-layout-flex {
+            display: flex;
+        }
+
+        .is-layout-flex {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .is-layout-flex> :is(*, div) {
+            margin: 0;
+        }
+
+        body .is-layout-grid {
+            display: grid;
+        }
+
+        .is-layout-grid> :is(*, div) {
+            margin: 0;
+        }
+
+        body {
+            background-color: var(--wp--preset--color--base);
+            color: var(--wp--preset--color--contrast);
+            font-family: var(--wp--preset--font-family--manrope);
+            font-size: var(--wp--preset--font-size--large);
+            font-weight: 300;
+            letter-spacing: -0.1px;
+            line-height: 1.4;
+            --wp--style--root--padding-top: 0px;
+            --wp--style--root--padding-right: var(--wp--preset--spacing--50);
+            --wp--style--root--padding-bottom: 0px;
+            --wp--style--root--padding-left: var(--wp--preset--spacing--50);
+        }
+
+        a:where(:not(.wp-element-button)) {
+            color: currentColor;
+            text-decoration: underline;
+        }
+
+        :root :where(a:where(:not(.wp-element-button)):hover) {
+            text-decoration: none;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 400;
+            letter-spacing: -0.1px;
+            line-height: 1.125;
+        }
+
+        h1 {
+            font-size: var(--wp--preset--font-size--xx-large);
+        }
+
+        h2 {
+            font-size: var(--wp--preset--font-size--x-large);
+        }
+
+        h3 {
+            font-size: var(--wp--preset--font-size--large);
+        }
+
+        h4 {
+            font-size: var(--wp--preset--font-size--medium);
+        }
+
+        h5 {
+            font-size: var(--wp--preset--font-size--small);
+            letter-spacing: 0.5px;
+        }
+
+        h6 {
+            font-size: var(--wp--preset--font-size--small);
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        :root :where(.wp-element-button, .wp-block-button__link) {
+            background-color: var(--wp--preset--color--contrast);
+            border-width: 0;
+            color: var(--wp--preset--color--base);
+            font-family: inherit;
+            font-size: var(--wp--preset--font-size--medium);
+            font-style: inherit;
+            font-weight: inherit;
+            letter-spacing: inherit;
+            line-height: inherit;
+            padding-top: 1rem;
+            padding-right: 2.25rem;
+            padding-bottom: 1rem;
+            padding-left: 2.25rem;
+            text-decoration: none;
+            text-transform: inherit;
+        }
+
+        :root :where(.wp-element-button:hover, .wp-block-button__link:hover) {
+            background-color: color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent);
+            border-color: transparent;
+            color: var(--wp--preset--color--base);
+        }
+
+        :root :where(.wp-element-button:focus, .wp-block-button__link:focus) {
+            outline-color: var(--wp--preset--color--accent-4);
+            outline-offset: 2px;
+        }
+
+        :root :where(.wp-element-caption, .wp-block-audio figcaption, .wp-block-embed figcaption, .wp-block-gallery figcaption, .wp-block-image figcaption, .wp-block-table figcaption, .wp-block-video figcaption) {
+            font-size: var(--wp--preset--font-size--small);
+            line-height: 1.4;
+        }
+
+        .has-black-color {
+            color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-color {
+            color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-color {
+            color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-color {
+            color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-color {
+            color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-color {
+            color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-color {
+            color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-color {
+            color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-color {
+            color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-color {
+            color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-color {
+            color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-color {
+            color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-base-color {
+            color: var(--wp--preset--color--base) !important;
+        }
+
+        .has-contrast-color {
+            color: var(--wp--preset--color--contrast) !important;
+        }
+
+        .has-accent-1-color {
+            color: var(--wp--preset--color--accent-1) !important;
+        }
+
+        .has-accent-2-color {
+            color: var(--wp--preset--color--accent-2) !important;
+        }
+
+        .has-accent-3-color {
+            color: var(--wp--preset--color--accent-3) !important;
+        }
+
+        .has-accent-4-color {
+            color: var(--wp--preset--color--accent-4) !important;
+        }
+
+        .has-accent-5-color {
+            color: var(--wp--preset--color--accent-5) !important;
+        }
+
+        .has-accent-6-color {
+            color: var(--wp--preset--color--accent-6) !important;
+        }
+
+        .has-black-background-color {
+            background-color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-background-color {
+            background-color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-background-color {
+            background-color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-background-color {
+            background-color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-background-color {
+            background-color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-background-color {
+            background-color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-background-color {
+            background-color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-background-color {
+            background-color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-background-color {
+            background-color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-background-color {
+            background-color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-background-color {
+            background-color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-background-color {
+            background-color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-base-background-color {
+            background-color: var(--wp--preset--color--base) !important;
+        }
+
+        .has-contrast-background-color {
+            background-color: var(--wp--preset--color--contrast) !important;
+        }
+
+        .has-accent-1-background-color {
+            background-color: var(--wp--preset--color--accent-1) !important;
+        }
+
+        .has-accent-2-background-color {
+            background-color: var(--wp--preset--color--accent-2) !important;
+        }
+
+        .has-accent-3-background-color {
+            background-color: var(--wp--preset--color--accent-3) !important;
+        }
+
+        .has-accent-4-background-color {
+            background-color: var(--wp--preset--color--accent-4) !important;
+        }
+
+        .has-accent-5-background-color {
+            background-color: var(--wp--preset--color--accent-5) !important;
+        }
+
+        .has-accent-6-background-color {
+            background-color: var(--wp--preset--color--accent-6) !important;
+        }
+
+        .has-black-border-color {
+            border-color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-border-color {
+            border-color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-border-color {
+            border-color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-border-color {
+            border-color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-border-color {
+            border-color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-border-color {
+            border-color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-border-color {
+            border-color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-border-color {
+            border-color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-border-color {
+            border-color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-border-color {
+            border-color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-border-color {
+            border-color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-border-color {
+            border-color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-base-border-color {
+            border-color: var(--wp--preset--color--base) !important;
+        }
+
+        .has-contrast-border-color {
+            border-color: var(--wp--preset--color--contrast) !important;
+        }
+
+        .has-accent-1-border-color {
+            border-color: var(--wp--preset--color--accent-1) !important;
+        }
+
+        .has-accent-2-border-color {
+            border-color: var(--wp--preset--color--accent-2) !important;
+        }
+
+        .has-accent-3-border-color {
+            border-color: var(--wp--preset--color--accent-3) !important;
+        }
+
+        .has-accent-4-border-color {
+            border-color: var(--wp--preset--color--accent-4) !important;
+        }
+
+        .has-accent-5-border-color {
+            border-color: var(--wp--preset--color--accent-5) !important;
+        }
+
+        .has-accent-6-border-color {
+            border-color: var(--wp--preset--color--accent-6) !important;
+        }
+
+        .has-vivid-cyan-blue-to-vivid-purple-gradient-background {
+            background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;
+        }
+
+        .has-light-green-cyan-to-vivid-green-cyan-gradient-background {
+            background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;
+        }
+
+        .has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background {
+            background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-orange-to-vivid-red-gradient-background {
+            background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;
+        }
+
+        .has-very-light-gray-to-cyan-bluish-gray-gradient-background {
+            background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;
+        }
+
+        .has-cool-to-warm-spectrum-gradient-background {
+            background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;
+        }
+
+        .has-blush-light-purple-gradient-background {
+            background: var(--wp--preset--gradient--blush-light-purple) !important;
+        }
+
+        .has-blush-bordeaux-gradient-background {
+            background: var(--wp--preset--gradient--blush-bordeaux) !important;
+        }
+
+        .has-luminous-dusk-gradient-background {
+            background: var(--wp--preset--gradient--luminous-dusk) !important;
+        }
+
+        .has-pale-ocean-gradient-background {
+            background: var(--wp--preset--gradient--pale-ocean) !important;
+        }
+
+        .has-electric-grass-gradient-background {
+            background: var(--wp--preset--gradient--electric-grass) !important;
+        }
+
+        .has-midnight-gradient-background {
+            background: var(--wp--preset--gradient--midnight) !important;
+        }
+
+        .has-small-font-size {
+            font-size: var(--wp--preset--font-size--small) !important;
+        }
+
+        .has-medium-font-size {
+            font-size: var(--wp--preset--font-size--medium) !important;
+        }
+
+        .has-large-font-size {
+            font-size: var(--wp--preset--font-size--large) !important;
+        }
+
+        .has-x-large-font-size {
+            font-size: var(--wp--preset--font-size--x-large) !important;
+        }
+
+        .has-xx-large-font-size {
+            font-size: var(--wp--preset--font-size--xx-large) !important;
+        }
+
+        .has-manrope-font-family {
+            font-family: var(--wp--preset--font-family--manrope) !important;
+        }
+
+        .has-fira-code-font-family {
+            font-family: var(--wp--preset--font-family--fira-code) !important;
+        }
+
+        .has-outfit-font-family {
+            font-family: var(--wp--preset--font-family--outfit) !important;
+        }
+
+        :root :where(.wp-block-columns-is-layout-flow)> :first-child {
+            margin-block-start: 0;
+        }
+
+        :root :where(.wp-block-columns-is-layout-flow)> :last-child {
+            margin-block-end: 0;
+        }
+
+        :root :where(.wp-block-columns-is-layout-flow)>* {
+            margin-block-start: var(--wp--preset--spacing--50);
+            margin-block-end: 0;
+        }
+
+        :root :where(.wp-block-columns-is-layout-constrained)> :first-child {
+            margin-block-start: 0;
+        }
+
+        :root :where(.wp-block-columns-is-layout-constrained)> :last-child {
+            margin-block-end: 0;
+        }
+
+        :root :where(.wp-block-columns-is-layout-constrained)>* {
+            margin-block-start: var(--wp--preset--spacing--50);
+            margin-block-end: 0;
+        }
+
+        :root :where(.wp-block-columns-is-layout-flex) {
+            gap: var(--wp--preset--spacing--50);
+        }
+
+        :root :where(.wp-block-columns-is-layout-grid) {
+            gap: var(--wp--preset--spacing--50);
+        }
+
+        :root :where(.wp-block-post-date) {
+            color: var(--wp--preset--color--accent-4);
+            font-size: var(--wp--preset--font-size--small);
+        }
+
+        :root :where(.wp-block-post-date a:where(:not(.wp-element-button))) {
+            color: var(--wp--preset--color--accent-4);
+            text-decoration: none;
+        }
+
+        :root :where(.wp-block-post-date a:where(:not(.wp-element-button)):hover) {
+            text-decoration: underline;
+        }
+
+        :root :where(.wp-block-post-navigation-link) {
+            font-size: var(--wp--preset--font-size--medium);
+        }
+
+        :root :where(.wp-block-post-terms) {
+            font-size: var(--wp--preset--font-size--small);
+            font-weight: 600;
+        }
+
+        :root :where(.wp-block-post-terms a) {
+            white-space: nowrap;
+        }
+
+        :root :where(.wp-block-post-title a:where(:not(.wp-element-button))) {
+            text-decoration: none;
+        }
+
+        :root :where(.wp-block-post-title a:where(:not(.wp-element-button)):hover) {
+            text-decoration: underline;
+        }
+
+        :root :where(.wp-block-site-title) {
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        :root :where(.wp-block-site-title a:where(:not(.wp-element-button))) {
+            text-decoration: none;
+        }
+
+        :root :where(.wp-block-site-title a:where(:not(.wp-element-button)):hover) {
+            text-decoration: underline;
+        }
+
+        :root :where(.wp-block-navigation) {
+            font-size: var(--wp--preset--font-size--medium);
+        }
+
+        :root :where(.wp-block-navigation a:where(:not(.wp-element-button))) {
+            text-decoration: none;
+        }
+
+        :root :where(.wp-block-navigation a:where(:not(.wp-element-button)):hover) {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <p>There’s no better way to experience South Carolina’s Lowcountry than by taking the slow road. Beyond the main
+        interstates, scenic highways wind through moss-draped forests, tidal marshes, and small towns that feel frozen
+        in time. These routes showcase the region’s quiet beauty — where live oaks lean over the road, shrimp boats rest
+        in working harbors, and the smell of saltwater hangs in the air.</p><br/><p>Each drive offers something
+        different. You can roll past the ruins of colonial churches on Highway 17, watch herons lift from the marshes
+        near Edisto, or stop for a seafood lunch in a town where the catch was hauled in that morning. On these drives
+        its more about the journey than the destination</p><br/><p>From the backroads of Francis Marion National
+        Forest to the coastal stretches between Beaufort and Myrtle Beach, these scenic drives highlight the landscapes,
+        history, and charm that make the Lowcountry one of the most unforgettable regions in the South.</p><br/><h2
+        class=\"wp-block-heading\"><strong>What are the best scenic road trips in South Carolina’s Lowcountry?</strong>
+    </h2><br/><p>Some of the best scenic road trips in South Carolina’s Lowcountry include Highway 17 from Charleston
+        to Beaufort, the Edisto Island Scenic Byway (SC-174), Alt 17 and Highway 45 from Moncks Corner to
+        McClellanville, Highway 701 from Georgetown to Conway, the Business 17 and Highway 17 route from Surfside Beach
+        to North Myrtle Beach, and the Bluffton to Hilton Head Island loop. Each offers a mix of historic towns, marsh
+        views, and classic Lowcountry scenery.</p><br/><h2 class=\"wp-block-heading\"><strong>1. Charleston to
+            Beaufort (via Highway 17 and SC-21)</strong></h2><br/><figure class=\"wp-block-image size-large\"><img
+            loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"576\"
+            src=\"https://blog.curacations.com/wp-content/uploads/2025/12/Ravenel-Bridge-1024x576.webp\" alt=\"\"
+            class=\"wp-image-45\"
+            srcset=\"https://blog.curacations.com/wp-content/uploads/2025/12/Ravenel-Bridge-1024x576.webp 1024w,
+            https://blog.curacations.com/wp-content/uploads/2025/12/Ravenel-Bridge-300x169.webp 300w,
+            https://blog.curacations.com/wp-content/uploads/2025/12/Ravenel-Bridge-768x432.webp 768w,
+            https://blog.curacations.com/wp-content/uploads/2025/12/Ravenel-Bridge-1536x864.webp 1536w,
+            https://blog.curacations.com/wp-content/uploads/2025/12/Ravenel-Bridge.webp 1920w\" sizes=\"auto,
+            (max-width: 1024px) 100vw, 1024px\" /></figure><br/><p>Few drives capture the character of South
+        Carolina’s coast like the stretch of Highway 17 between Charleston and Beaufort. The route winds through a
+        patchwork of salt marshes, quiet rivers, and small crossroads towns that show off the Lowcountry’s historic
+        charm. Spanish moss drapes from centuries-old oaks, and the air carries the scent of tidal creeks and pine.</p>
+    <br/><p>The trip itself is only about 70 miles, but it’s worth taking your time. South of Charleston, the road
+        passes near the ACE Basin National Wildlife Refuge, one of the largest undeveloped estuaries on the East Coast.
+        A short detour down Bennetts Point Road leads to viewing areas where you can spot herons and egrets working the
+        shallows. Continuing toward Beaufort, you’ll come across roadside produce stands, historic churches, and long
+        stretches of scenic marshland that make it hard not to pull over for a photo.</p><br/><p>For a detour steeped
+        in history, turn off on River Road near Yemassee. The narrow lane winds beneath a canopy of moss-draped oaks,
+        passing several historic plantations that line the Combahee River. Looping back toward Highway 17 along Combahee
+        Road, you’ll recognize the iconic driveway and gate from the movie Forrest Gump — one of the most photographed
+        spots in the area.</p><br/><p>As the route continues south, Highway 17 merges with SC-21 into Beaufort, a
+        town of antebellum homes, waterfront views, and rustic charm. For travelers heading north instead, this same
+        route ends with a fitting finale — the drive across the Arthur Ravenel Jr. Bridge from downtown Charleston to
+        Mount Pleasant, offering sweeping views of the harbor and skyline.</p><br/><h2 class=\"wp-block-heading\">
+        <strong>2. Edisto Island Scenic Byway (SC-174)</strong></h2><br/><p>The Edisto Island Scenic Byway is one of
+        South Carolina’s most peaceful coastal drives. Stretching just over 17 miles from U.S. Highway 17 to Edisto
+        Beach, the road leads you through a landscape that feels unchanged by time — open farmland, winding tidal
+        creeks, and canopies of live oaks dripping with Spanish moss. This is one of those routes where you&#8217;ll
+        want to slow down, roll down the windows, and take in the smell of salt and marsh grass.</p><br/><p>Along the
+        way, you’ll pass roadside stands selling local produce and shrimp straight from nearby waters. A short turnoff
+        brings you to Botany Bay Plantation Heritage Preserve, a protected area of oak alleys, maritime forest, and a
+        beach scattered with seashells and driftwood. It’s one of the most photogenic spots in the Lowcountry and a
+        favorite for bird-watchers and nature photographers alike.</p><br/><p>Farther south, the byway enters Edisto
+        Beach State Park, where boardwalks cross the dunes and trails wind through coastal forest. The drive ends at
+        Edisto Beach, a small, laid-back seaside town known for its quiet beaches and family cottages. Whether you’re
+        here for a day trip or a weekend escape, the Edisto Byway offers a glimpse of the Lowcountry at its most
+        natural: scenic and full of coastal charm.</p><br/><h2 class=\"wp-block-heading\"><strong>3. Moncks Corner to
+            McClellanville (via Alt 17 &amp; Hwy 45)</strong></h2><br/><p>If you’re looking for a quiet Lowcountry
+        drive that feels miles away from the crowds, the stretch from Moncks Corner to McClellanville along Highway 45
+        and Alt 17 is one of South Carolina’s best-kept secrets. Once you leave Moncks Corner, the modern world seems to
+        disappear. As the road narrows to two lanes and slips into the Francis Marion National Forest, moss-draped oaks
+        and towering pines close in around you, giving the drive an ancient, almost untouched feel as if you’re
+        following the same path early settlers once took through the wild Lowcountry.</p><br/><p>You’ll pass through
+        a few small communities like Jamestown but even these feel frozen in time . The scenery here is classic
+        Lowcountry — long stretches of pine savanna, palmetto trees, hidden creeks, and forest wetlands that come alive
+        with egrets and herons. Pull-offs along the way let you stop for photos or short walks into the forest’s
+        recreation areas.</p><br/><p>Before reaching McClellanville, consider a short detour to Hampton Plantation
+        State Historic Site, a preserved 18th-century rice plantation surrounded by live oaks. The site’s quiet grounds
+        and shaded trails are worth the stop. The route ends in McClellanville, a small coastal town of shrimp boats and
+        historic homes, the perfect place to grab lunch or stretch your legs before heading back down the road.</p>
+    <br/><h2 class=\"wp-block-heading\"><strong>4. Highway 701 – Georgetown to Conway</strong></h2><br/><p>Highway
+        701 is one of those quiet, two-lane backroads that come to mind when you picture a drive through the South.
+        Stretching between Georgetown and Conway, this route follows the Waccamaw River corridor, winding through pine
+        forests, cypress swamps, and stretches of farmland that show off the diversity of the Lowcountry landscape. It’s
+        a relaxing drive with miles of backcountry road framed by tall trees, glimpses of blackwater creeks glinting
+        through the woods, and the occasional river crossing.</p><br/><p>Leaving Georgetown, one of South Carolina’s
+        oldest port towns, the road passes near the Waccamaw National Wildlife Refuge, where you can stop for a short
+        trail walk or visit the Education Center to learn about the river’s ecosystem. Bird-watchers will find plenty to
+        spot here, from egrets and herons to osprey circling over the wetlands.</p><br/><p>As you near Conway, the
+        scenery shifts to rolling farmland and oak-lined stretches of highway that feel timeless. Conway itself is a
+        small riverfront town with a historic downtown, cozy cafés, and the scenic Riverwalk that runs along the
+        Waccamaw River. It’s the perfect stop to stretch your legs, grab a meal, or just enjoy the slow pace that
+        defines this part of South Carolina.</p><br/><h2 class=\"wp-block-heading\"><strong>5. Bluffton to Hilton
+            Head Island Loop</strong></h2><br/><p>For a drive that blends small-town charm with island luxury, the
+        Bluffton to Hilton Head Island loop is hard to beat. Just west of Hilton Head, Bluffton sits along the May
+        River, a picture-perfect coastal village filled with art galleries, shaded streets, and Lowcountry cottages
+        draped in moss.</p><br/><p>From Bluffton, take Highway 278 toward Hilton Head Island, passing a mix of salt
+        marsh views, tidal creeks, and high-end resorts as you approach the bridge. Once on the island, you can cruise
+        the network of well-kept parkways that wind between golf courses, marinas, and quiet residential neighborhoods.
+        Stop at Harbour Town to see the iconic lighthouse, or head to Coligny Beach Park for a short stroll along the
+        oceanfront. The beauty of this route is how easy it is to make a loop of it.</p><br/><p>After exploring
+        Hilton Head, you can return to Bluffton right back down Highway 278. Short, scenic, and full of Lowcountry
+        character, this route captures the coastal side of South Carolina at its most elegant and inviting.</p><br/>
+    <h2 class=\"wp-block-heading\"><strong>6. Surfside Beach to North Myrtle Beach (via Business 17 &amp; Hwy
+            17)</strong></h2><br/><p>If the other drives on this list showcase the Lowcountry’s quiet side, this one
+        shows off its excitement. The stretch of Business 17 and Highway 17 from Surfside Beach to North Myrtle Beach
+        runs straight through the heart of the Grand Strand, South Carolina’s most famous coastal playground. Here, it’s
+        less about the scenery and more about the experience — neon lights, lively crowds, and the steady hum of
+        vacation life.</p><br/><p>Lining the route are all the things that make Myrtle Beach what it is: small ice
+        cream shops, pancake houses, seafood buffets, shopping centers, and golf resorts. Every few miles brings
+        something new, from family-friendly attractions to classic beach-town entertainment. Major stops include
+        Broadway at the Beach, with its mix of restaurants and amusements; Pirates Voyage Dinner &amp; Show, where
+        families can enjoy an evening of entertainment; and Alligator Adventure, one of the area’s most unique wildlife
+        attractions.</p><br/><p>While this drive isn’t about peace and quiet, it’s about fully experiencing Myrtle
+        Beach the energy, the lights, and the never-ending list of things to do. Just keep in mind that during peak
+        summer months, traffic can be heavy, so plan your timing and patience accordingly. Whether you’re after mini
+        golf, live shows, or a simple beachside meal, this drive puts you right in the middle of it all.</p><br/><h2
+        class=\"wp-block-heading\"><strong>Planning Your Lowcountry Adventure</strong></h2><br/><p>The South Carolina
+        Lowcountry is the perfect place to slow down and explore at your own pace. Whether you’re tracing quiet roads
+        through pine forest, following the marsh to the coast, or cruising the Grand Strand with a milkshake in hand,
+        each of these routes offers its own take on Southern life. What ties them together is the feeling you get behind
+        the wheel with the mix of history, scenery, and laid back lifestyle that makes this region so unforgettable.
+        Pack a camera, roll down the windows, and take your time. The best part of a Lowcountry road trip isn’t the
+        destination, it’s the drive itself.</p>
+
+
+
+</body>
+
+</html>
